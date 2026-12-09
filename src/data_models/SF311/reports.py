@@ -21,8 +21,8 @@ NoneOrNan = Annotated[Optional[T], BeforeValidator(coerce_nan_to_none)]
 class Cases(BaseModel):
     case_id: int = Field(alias='CaseID') # str = Field(alias='CaseID', pattern='\d+')
     opened: datetime = Field(alias='Opened')
-    closed: NoneOrNan[datetime | str] = Field(alias='Closed')
-    updated: NoneOrNan[datetime | str] = Field(alias='Updated')
+    closed: NoneOrNan[datetime] = Field(alias='Closed')
+    updated: NoneOrNan[datetime] = Field(alias='Updated')
     status: str = Field(alias='Status')
     status_note: str | NoneOrNan = Field(alias='Status Notes')
     responsible_agency: str = Field(alias='Responsible Agency')
