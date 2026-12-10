@@ -18,11 +18,26 @@ if __name__=='__main__':
         
         # Load the TOML configuration file
         with open(args.config_path, 'rb') as f:
-            config = tomllib.load(f)['nhtsa']
+            config = tomllib.load(f)['sf311']
     else:
         print("Please supply a config file.")
         sys.exit()
-    
+
+    def preprocess(df):
+        processed_df = df
+
+        processed_df['Opened'] = pd.to_datetime(processed_df['Opened'])
+        processed_df['Closed'] = pd.to_datetime(processed_df['Closed'])
+        processed_df['Updated'] = pd.to_datetime(processed_df['Updated'])
+        processed_df['data_as_of'] = pd.to_datetime(processed_df['data_as_of'])
+        processed_df['data_loaded_at'] = pd.to_datetime(processed_df['data_loaded_at'])
+
+        processed_df['Source'] = processed_df['Source'].replace(np.nan, 'None')
+
+        return processed_df
+
+
+
     def get_validated(df, model):
         data = []
 
