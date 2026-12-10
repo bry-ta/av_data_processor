@@ -20,7 +20,7 @@ NoneOrNan = Annotated[Optional[T], BeforeValidator(coerce_nan_to_none)]
 
 class Cases(BaseModel):
     case_id: int = Field(alias='CaseID') # str = Field(alias='CaseID', pattern='\d+')
-    opened: datetime = Field(alias='Opened')
+    opened: NoneOrNan[datetime] = Field(alias='Opened')
     closed: NoneOrNan[datetime] = Field(alias='Closed')
     updated: NoneOrNan[datetime] = Field(alias='Updated')
     status: str = Field(alias='Status')
@@ -38,9 +38,9 @@ class Cases(BaseModel):
     latitude: float | NoneOrNan = Field(alias='Latitude')
     longitude: float | NoneOrNan = Field(alias='Longitude')
     point_geom: str | NoneOrNan = Field(alias='point_geom')
-    source: str = Field(alias='Source')
+    source: str | NoneOrNan = Field(alias='Source')
     media_url: str | NoneOrNan = Field(alias='Media URL')
     bos_2012: float | NoneOrNan = Field(alias='BOS_2012')
-    data_as_of: datetime = Field(alias='data_as_of', strict=False)
-    data_loaded_at: datetime = Field(alias='data_loaded_at', strict=False)
+    data_as_of: NoneOrNan[datetime] = Field(alias='data_as_of')
+    data_loaded_at: NoneOrNan[datetime] = Field(alias='data_loaded_at')
 
